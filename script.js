@@ -9,11 +9,50 @@ const palavras = [
 const palavra =
     palavras[Math.floor(Math.random() * palavras.length)];
 
-let exibicao = "";
+let letrasCorretas = [];
+let erros = 0;
 
-for(let letra of palavra){
-    exibicao += "_ ";
+function atualizarTela(){
+
+    let exibicao = "";
+
+    for(let letra of palavra){
+
+        if(letrasCorretas.includes(letra)){
+            exibicao += letra + " ";
+        }else{
+            exibicao += "_ ";
+        }
+
+    }
+
+    document.getElementById("palavra").innerText =
+        exibicao;
+
+    document.getElementById("tentativas").innerText =
+        `Erros: ${erros}/6`;
 }
 
-document.getElementById("palavra").innerText =
-    exibicao;
+function tentar(){
+
+    let letra =
+        document.getElementById("letra")
+        .value
+        .toUpperCase();
+
+    document.getElementById("letra").value = "";
+
+    if(palavra.includes(letra)){
+
+        if(!letrasCorretas.includes(letra)){
+            letrasCorretas.push(letra);
+        }
+
+    }else{
+        erros++;
+    }
+
+    atualizarTela();
+}
+
+atualizarTela();
