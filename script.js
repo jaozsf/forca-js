@@ -12,28 +12,51 @@ const palavra =
 let letrasCorretas = [];
 let erros = 0;
 
-function atualizarTela(){
+function atualizarTela() {
 
     let exibicao = "";
 
-    for(let letra of palavra){
+    for (let letra of palavra) {
 
-        if(letrasCorretas.includes(letra)){
+        if (letrasCorretas.includes(letra)) {
             exibicao += letra + " ";
-        }else{
+        } else {
             exibicao += "_ ";
         }
 
     }
 
-    document.getElementById("palavra").innerText =
-        exibicao;
+    document.getElementById("palavra").innerText = exibicao;
 
     document.getElementById("tentativas").innerText =
         `Erros: ${erros}/6`;
+
+    if (!exibicao.includes("_")) {
+        document.getElementById("mensagem").innerText =
+            "Você venceu!";
+    }
+
+    if (erros >= 6) {
+        document.getElementById("mensagem").innerText =
+            `Você perdeu! A palavra era ${palavra}`;
+    }
 }
 
-function tentar(){
+function tentar() {
+
+    let exibicaoAtual = "";
+
+    for (let letra of palavra) {
+        if (letrasCorretas.includes(letra)) {
+            exibicaoAtual += letra;
+        } else {
+            exibicaoAtual += "_";
+        }
+    }
+
+    if (erros >= 6 || !exibicaoAtual.includes("_")) {
+        return;
+    }
 
     let letra =
         document.getElementById("letra")
@@ -42,26 +65,21 @@ function tentar(){
 
     document.getElementById("letra").value = "";
 
-    if(palavra.includes(letra)){
+    if (!letra) {
+        return;
+    }
 
-        if(!letrasCorretas.includes(letra)){
+    if (palavra.includes(letra)) {
+
+        if (!letrasCorretas.includes(letra)) {
             letrasCorretas.push(letra);
         }
 
-    }else{
+    } else {
         erros++;
     }
 
     atualizarTela();
-    if(!exibicao.includes("_")){
-    document.getElementById("mensagem").innerText =
-        "Você venceu!";
-}
-
-if(erros >= 6){
-    document.getElementById("mensagem").innerText =
-        `Você perdeu! A palavra era ${palavra}`;
-}
 }
 
 atualizarTela();
