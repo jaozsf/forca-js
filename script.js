@@ -53,6 +53,15 @@ function tentar(){
     }
 
     atualizarTela();
+    if(!exibicao.includes("_")){
+    document.getElementById("mensagem").innerText =
+        "Você venceu!";
+}
+
+if(erros >= 6){
+    document.getElementById("mensagem").innerText =
+        `Você perdeu! A palavra era ${palavra}`;
+}
 }
 
 atualizarTela();
